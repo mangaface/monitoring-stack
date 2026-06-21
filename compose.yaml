@@ -1,0 +1,31 @@
+services:
+  prometheus: 
+    image: prom/prometheus:v3
+    ports:
+      - 9090:9090 
+    volumes:
+    - ./prometheus:/etc/prometheus
+    - prometheus-data:/prometheus
+  node-exporter:
+    image: prom/node-exporter:v1
+    #мониторит свой же контенер, а не систему. Т_Т
+  alertmanager:
+    image: prom/alertmanager:v0.33.0
+    ports:
+      - 9093:9093
+    volumes:
+    - ./alertmanager:/etc/alertmanager
+    - alertmanager-data:/alertmanager
+  grafana:
+    image: grafana/grafana:11.6
+    ports:
+      - 3000:3000
+    volumes:
+    - grafana-storage:/var/lib/grafana
+  
+
+volumes:
+  prometheus-data:
+  alertmanager-data:
+  grafana-storage:
+
